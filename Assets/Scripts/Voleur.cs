@@ -29,6 +29,10 @@ public class Voleur : MonoBehaviour
     {
         // == Tâche 6 – DÉPLACEMENT AVEC UN NAVMESHAGENT  👇
         // Si le bonhomme est rendu à la cible, trouver un autre cadeau
+        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
+        {
+            TrouveUneCible();
+        }
         
         // ==================== ☝️
     }
@@ -43,12 +47,17 @@ public class Voleur : MonoBehaviour
         {
             cible = cibles[Random.Range(0, cibles.Count)];
             // == Tâche 6 – DÉPLACEMENT AVEC UN NAVMESHAGENT  👇
+            agent.speed = vitesse;
+            agent.SetDestination(cible.transform.position);
 
             // ==================== ☝️
         }
         else
         {
             // == Tâche 6 – DÉPLACEMENT AVEC UN NAVMESHAGENT  👇
+            cible =null;
+            agent.speed =vitesse;
+            agent.SetDestination(positionDepart);
 
             // ==================== ☝️
         }
