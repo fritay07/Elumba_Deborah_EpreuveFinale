@@ -76,6 +76,8 @@ public class GestionScore : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.None;
         // == Tâche 5 – Passage de données d'une scène à l'autre  👇
+        PlayerPrefs.SetInt("scorePerso", scorePerso);
+        PlayerPrefs.SetInt("scoreVoleur", scoreVoleur);
 
         // ==================== ☝️
         SceneManager.LoadScene("Finale");

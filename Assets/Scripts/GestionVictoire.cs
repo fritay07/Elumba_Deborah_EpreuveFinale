@@ -19,7 +19,25 @@ public class GestionVictoire : MonoBehaviour
         }
 
         // == Tâche 5 – Passage de données d'une scène à l'autre  👇
+        scorePerso = PlayerPrefs.GetInt("scorePerso",0);
+        scoreVoleur = PlayerPrefs.GetInt("scoreVoleur",0);
 
+        if(scorePerso >= scoreVoleur)
+        {
+            imageVictoirePerso.SetActive(true);
+            imageVictoireVoleur.SetActive(false);
+            scoreFinalTxt.text = $"Score : {scorePerso}";
+        }
+
+        else
+        {
+            imageVictoireVoleur.SetActive(true);
+            imageVictoirePerso.SetActive(false);
+            scoreFinalTxt.text = $"Score : {scoreVoleur}";
+        }
+
+        PlayerPrefs.DeleteKey("scorePerso");
+        PlayerPrefs.DeleteKey("scoreVoleur");
         // ==================== ☝️
     }
 
