@@ -76,7 +76,20 @@ public class DeplacementPerso : MonoBehaviour
     {
         yield return null;
         // == TÂCHE 7 – COROUTINES   👇
+        vitesse = vitesseBonus;
 
+        if (AudioManager.instance != null && AudioManager.instance.audioSource !=null)
+        {
+            AudioManager.instance.audioSource.pitch = 2f;
+        }
+
+        yield return new WaitForSeconds(5f);
+        vitesse = vitesseNormale;
+
+        if (AudioManager.instance !=null && AudioManager.instance.audioSource != null)
+        {
+          AudioManager.instance.audioSource.pitch = 2f; 
+        }
         // ==================== ☝️
     }
 
