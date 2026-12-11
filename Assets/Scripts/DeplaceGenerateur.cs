@@ -37,7 +37,7 @@ public class DeplaceGenerateur : MonoBehaviour
         yield return new WaitForSeconds(Random.Range(2, 5));
 
         // == Tâche 1 – Instanciation et création de prefab 👇
-
+        Instantiate(prefabCadeau, transform.position, transform.rotation);
         // ==================== ☝️
 
         StartCoroutine(GenerationObjet());
