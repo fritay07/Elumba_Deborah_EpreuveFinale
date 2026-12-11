@@ -5,8 +5,7 @@ using UnityEngine;
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
-
-
+    public List<AudioClip> musiqueJeu;
     public AudioClip musiqueVictoire;
 
     public AudioClip sonObjet;
@@ -29,10 +28,15 @@ public class AudioManager : MonoBehaviour
             Destroy(this.gameObject);
         }
     }
-
     public void choisirMusiqueJeu()
     {
         // == Tâche 3 – Listes 👇
+        if (musiqueJeu.Count > 0)
+        {
+            audioSource.clip = musiqueJeu[Random.Range(0, musiqueJeu.Count)];
+            audioSource.loop = true;
+            audioSource.Play();
+        }
 
         // ==================== ☝️
     }
