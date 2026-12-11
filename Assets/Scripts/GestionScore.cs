@@ -55,6 +55,8 @@ public class GestionScore : MonoBehaviour
     public void AfficherScore()
     {
         // == Tâche 4 – Rétroaction et gestion de la fin  👇
+       texteScorePerso.text = $"Score : {scorePerso}";
+       texteScoreVoleur.text = $"Voleurs : {scoreVoleur}";
 
         // ==================== ☝️
     }
@@ -62,6 +64,10 @@ public class GestionScore : MonoBehaviour
     public void VerifierScore()
     {
         // == Tâche 4 – Rétroaction et gestion de la fin 👇
+        if (scorePerso >= scorePourGagner || scoreVoleur >= scorePourGagner)
+        {
+            TerminerPartie();
+        }
 
         // ==================== ☝️
     }
